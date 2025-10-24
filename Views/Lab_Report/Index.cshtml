@@ -1,0 +1,249 @@
+﻿
+
+<h3>Laboratory Reports</h3>
+
+<button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addModal">
+    Add Record
+</button>
+
+<table id="dataTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient ID</th>
+            <th>Test Type</th>
+            <th>Result Value</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will be dynamically loaded here by DataTables -->
+    </tbody>
+</table>
+
+<!-- Add Lab Details Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addModalLabel">Add Report Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addForm" method="post">
+                    <div class="mb-3">
+                        <label for="pid" class="form-label">PatientID</label>
+                        <select class="form-select" id="pid" name="pid" required>
+
+                            <option></option>
+                            @foreach (var patient in Model.patient_InfDtos)
+                            {
+                                <option value="@patient.ID ">@patient.Name</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">You Can't Edit Patient ID after submitting it</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="test_Type" class="form-label">Test Type</label>
+                        <input type="text" class="form-control" id="test_Type" name="test_Type" required placeholder="Enter Test Type">
+                        <small class="form-text text-muted">.e.g CBC, Blood Sugar, Vitamin-D </small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="result_Value" class="form-label">Result Value</label>
+                        <input type="text" class="form-control" id="result_Value" name="result_Value" required placeholder="Enter Result value">
+                    </div>
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="date" name="date" required placeholder="Enter Date">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <!-- <button type="submit" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Lab Report Details Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit Test Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" method="post">
+                    <input type="number" name="id" id="edit_id" hidden />
+                    <div class="mb-3">
+                        <input type="hidden" class="form-control" id="edit_pid" name="pid" required placeholder="Enter Patient ID">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_test_Type" class="form-label">Test Type</label>
+                        <input type="text" class="form-control" id="edit_test_Type" name="test_Type" required placeholder="Enter Test Type">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_result_Value" class="form-label">Result Value</label>
+                        <input type="text" class="form-control" id="edit_result_Value" name="result_Value" required placeholder="Enter result Value">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_date" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="edit_date" name="date" required placeholder="Enter Date">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+<style>
+    #dataTable {
+        border: 1px solid #ccc; /* Light gray outer border */
+        border-collapse: collapse;
+    }
+
+        #dataTable th,
+        #dataTable td {
+            border: 1px solid #ddd; /* Subtle inner borders */
+            padding: 8px;
+        }
+
+        #dataTable thead th {
+            background-color: #f8f9fa; /* Light background for headers */
+        }
+</style>
+    <script>
+
+            var table = $("#dataTable").DataTable({
+                ajax: {
+                    url: '/Api/Lab_Report',
+                    method: 'GET',
+                    dataSrc: ''
+                },
+                columns: [
+                    { data: 'ID' },
+                    { data: 'PatientID' },
+                    { data: 'Test_Type' },
+                    { data: 'Result_Value' },
+                    {
+                        data: 'Date',
+                        render: function (data) {
+                            return data ? new Date(data).toLocaleDateString('en-GB') : '';
+                        }
+                    },
+                    {
+                        data: 'ID',
+                        render: function (data) {
+                            return '<button onclick="deleteItem(' + data + ')" class="btn btn-danger btn-sm m-1">Delete</button>' + //Added margin
+                                '<button onclick="editItem(' + data + ')" class="btn btn-info btn-sm m-1">Edit</button>'; //Added margin
+                        }
+                    }
+                ]
+            });
+
+        function editItem(id) {
+            $.ajax({
+                url: "/Api/Lab_ReportById/" + id,
+                method: "GET",
+                success: function (data) {
+                    console.log(data);
+                    $("#edit_id").val(data.ID);
+                    $("#edit_pid").val(data.PatientID);
+                    $("#edit_test_Type").val(data.Test_Type);
+                    $("#edit_result_Value").val(data.Result_Value);
+                    $("#edit_date").val(data.Date);
+                    $('#editModal').modal('show');
+                },
+                error: function () {
+                    toastr.error("Please Try Again");
+                }
+            });
+        }
+
+        function deleteItem(id) {
+            bootbox.confirm("Are you sure you want to delete?", function (result) {
+                if (result) {
+                    $.ajax({
+                        url: "/Api/DeleteLab_Report/" + id,
+                        method: "DELETE",
+                        success: function () {
+                            toastr.success("Deleted Successfully");
+                            table.ajax.reload(null, false);
+                        },
+                        error: function () {
+                            toastr.error("Please Try Again");
+                        }
+                    });
+                }
+            });
+        }
+
+        $("#addForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    lab_Report: {
+                        PatientID: $("#pid").val(),
+                        Test_Type: $("#test_Type").val(),
+                        Result_Value: $("#result_Value").val(),
+                        Date: $("#date").val(),
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/AddLab_Report",
+                    method: "POST",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Added Successfully");
+                        $("#addForm")[0].reset();
+                        $('#addModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+
+        $("#editForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    lab_Report: {
+                        ID: $("#edit_id").val(),
+                        PatientID: $("#edit_pid").val(),
+                        Test_Type: $("#edit_test_Type").val(),
+                        Result_Value: $("#edit_result_Value").val(),
+                        Date: $("#edit_date").val(),
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/EditLab_Report",
+                    method: "PUT",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Updated Successfully");
+                        $("#editForm")[0].reset();
+                        $('#editModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+    </script>
+}

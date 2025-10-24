@@ -1,0 +1,229 @@
+﻿
+<h3>Patient's Family History</h3>
+
+<button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addModal">
+    Add Records
+</button>
+
+<table id="dataTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient ID</th>
+            <th>Family Disease</th>
+            <th>Relation</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will be dynamically loaded here by DataTables -->
+    </tbody>
+</table>
+
+<!-- Add Patient Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addModalLabel">Add History Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addForm" method="post">
+                    <div class="mb-3">
+                        <label for="pid" class="form-label">PatientID</label>
+                        <select class="form-select" id="pid" name="pid">
+
+                            <option></option>
+                            @foreach (var patient in Model.patient_InfDtos)
+                            {
+                                <option value="@patient.ID "> @patient.Name</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">You can't change the Patient ID</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="disease" class="form-label">Disease</label>
+                        <input type="text" class="form-control" id="disease" name="disease" required placeholder="Enter Name of the Disease">
+                        <small class="form-text text-muted">The type of disease that has been in the family history of the patient</small>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="relation" class="form-label">Relation</label>
+                        <input type="text" class="form-control" id="relation" name="relation" required placeholder="Enter Patient's relation">
+                        <small class="form-text text-muted">The patient's relation to the family member that has the disease</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <!-- <button type="submit" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Patient Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit History Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" method="post">
+                    <input type="number" name="id" id="edit_id" hidden />
+                    <div class="mb-3">
+                        <input type="hidden" class="form-control" id="edit_pid" name="pid" required placeholder="Enter Patient ID">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_disease" class="form-label">Disease</label>
+                        <input type="text" class="form-control" id="edit_disease" name="disease" required placeholder="Enter Disease Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_relation" class="form-label">Relation</label>
+                        <input type="text" class="form-control" id="edit_relation" name="relation" required placeholder="Enter Patient's Relation'">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+    <style>
+        #dataTable {
+            border: 1px solid #ccc; /* Light gray outer border */
+            border-collapse: collapse;
+        }
+
+            #dataTable th,
+            #dataTable td {
+                border: 1px solid #ddd; /* Subtle inner borders */
+                padding: 8px;
+            }
+
+            #dataTable thead th {
+                background-color: #f8f9fa; /* Light background for headers */
+            }
+    </style>
+    <script>
+        var table = $("#dataTable").DataTable({
+            ajax: {
+                url: '/Api/Family_History',
+                method: 'GET',
+                dataSrc: ''
+            },
+            columns: [
+                { data: 'ID' },
+                { data: 'PatientID' },
+                { data: 'Disease' },
+                { data: 'Relation' },
+                {
+                    data: 'ID',
+                    render: function (data) {
+                        return '<button onclick="deleteItem(' + data + ')" class="btn btn-danger btn-sm m-1">Delete</button>' +
+                            '<button onclick="editItem(' + data + ')" class="btn btn-info btn-sm m-1">Edit</button>';
+                    }
+                }
+            ]
+        });
+
+        function editItem(id) {
+            $.ajax({
+                url: "/Api/Family_HistoryById/" + id,
+                method: "GET",
+                success: function (data) {
+                    $("#edit_id").val(data.ID);
+                    $("#edit_pid").val(data.PatientID);
+                    $("#edit_disease").val(data.Disease);
+                    $("#edit_relation").val(data.Relation);
+                    $('#editModal').modal('show');
+                },
+                error: function () {
+                    toastr.error("Please Try Again");
+                }
+            });
+        }
+
+        function deleteItem(id) {
+            bootbox.confirm("Are you sure you want to delete?", function (result) {
+                if (result) {
+                    $.ajax({
+                        url: "/Api/DeleteFamily_History/" + id,
+                        method: "DELETE",
+                        success: function () {
+                            toastr.success("Deleted Successfully");
+                            table.ajax.reload(null, false);
+                        },
+                        error: function () {
+                            toastr.error("Please Try Again");
+                        }
+                    });
+                }
+            });
+        }
+
+        $("#addForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    family_History: {
+                        PatientID: $("#pid").val(),
+                        Disease: $("#disease").val(),
+                        Relation: $("#relation").val()
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/AddFamily_History",
+                    method: "POST",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Added Successfully");
+                        $("#addForm")[0].reset();
+                        $('#addModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+
+        $("#editForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    family_History: {
+                        ID: $("#edit_id").val(),
+                        PatientID: $("#edit_pid").val(),
+                        Disease: $("#edit_disease").val(),
+                        Relation: $("#edit_relation").val()
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/EditFamily_History",
+                    method: "PUT",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Updated Successfully");
+                        $("#editForm")[0].reset();
+                        $('#editModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+    </script>
+}

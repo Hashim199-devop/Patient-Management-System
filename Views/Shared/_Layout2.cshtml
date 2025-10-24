@@ -1,0 +1,958 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Patient Management System</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- DataTables CSS -->
+    <link href="~/Content/DataTables/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <!-- Toastr CSS -->
+    <link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #6c757d;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #2d3748;
+            --content-bg: #f5f7fb;
+            --card-bg: #ffffff;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --sidebar-width: 260px;
+            --sidebar-collapsed: 100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--content-bg);
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+            .sidebar.collapsed {
+                width: var(--sidebar-collapsed);
+                overflow-x: hidden;
+            }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80px;
+        }
+
+            .sidebar-header h4 {
+                font-weight: 600;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 1.25rem;
+                transition: all 0.3s ease;
+                opacity: 1;
+            }
+
+        .sidebar.collapsed .sidebar-header h4 {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+            .toggle-btn:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+        .sidebar.collapsed .toggle-btn {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-content {
+            padding: 15px 0;
+            flex: 1;
+        }
+
+        .sidebar-section {
+            padding: 0 15px;
+            margin-bottom: 15px;
+        }
+
+            .sidebar-section h6 {
+                text-transform: uppercase;
+                font-size: 0.75rem;
+                letter-spacing: 1px;
+                color: #94a3b8;
+                margin: 20px 0 10px 10px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                opacity: 1;
+                overflow: hidden;
+                white-space: nowrap;
+            }
+
+        .sidebar.collapsed .sidebar-section h6 {
+            opacity: 0;
+            height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 5px 10px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            position: relative;
+            white-space: nowrap;
+        }
+
+            .sidebar-link i {
+                width: 24px;
+                text-align: center;
+                margin-right: 12px;
+                font-size: 16px;
+                transition: margin 0.3s ease;
+            }
+
+        .sidebar.collapsed .sidebar-link i {
+            margin-right: 0;
+            margin-left: 3px;
+            justify-content: center;
+            padding: 12px 0;
+            margin: 0;
+        }
+
+        .sidebar.collapsed .sidebar-link {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .sidebar-link span {
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar.collapsed .sidebar-link span {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sidebar.collapsed .sidebar-link:hover {
+            background: var(--primary);
+        }
+
+        .sidebar-link:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .tooltip {
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+            .tooltip::before {
+                content: '';
+                position: absolute;
+                left: -5px;
+                top: 50%;
+                transform: translateY(-50%) rotate(45deg);
+                width: 10px;
+                height: 10px;
+                background: var(--primary);
+            }
+
+        .sidebar-footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            opacity: 1;
+            overflow: hidden;
+        }
+
+        .sidebar-link .tooltip {
+            display: none !important;
+        }
+
+        .sidebar.collapsed .sidebar-footer {
+            opacity: 0;
+            height: 0;
+            padding: 0;
+            border: none;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .sidebar.collapsed ~ .main-content {
+            margin-left: var(--sidebar-collapsed);
+            width: calc(100% - var(--sidebar-collapsed));
+        }
+
+        /* Top Navigation */
+        .top-navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar.collapsed ~ .main-content .page-title {
+            margin-left: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+            .logout-btn:hover {
+                background: var(--danger);
+                color: white;
+            }
+
+        /* Content Container */
+        .content-container {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+        }
+
+            .dashboard-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            }
+
+        .card-header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin: 0;
+            color: var(--dark);
+        }
+
+        .card-action {
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .stat-label {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: white;
+            padding: 20px 25px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .copyright {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Sidebar Overlay for Mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998; /* Below sidebar (1000) but above content */
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+            .sidebar-overlay.active {
+                display: block;
+                opacity: 1;
+            }
+
+
+        /* Responsive Design */
+        @@media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+
+            .user-details {
+                display: none;
+            }
+
+            .logout-btn span {
+                display: none;
+            }
+
+            .logout-btn {
+                padding: 8px;
+                border-radius: 50%;
+                min-width: 36px;
+                min-height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .logout-btn i {
+                    margin: 0;
+                }
+        }
+
+        @@media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                left: 0;
+                z-index: 1000; /* Ensure sidebar is on top of overlay */
+            }
+
+                .sidebar.active {
+                    transform: translateX(0);
+                }
+
+                .sidebar.collapsed {
+                    width: var(--sidebar-width);
+                    transform: translateX(-100%);
+                }
+
+                    .sidebar.collapsed.active {
+                        transform: translateX(0);
+                        width: var(--sidebar-width);
+                    }
+
+                    .sidebar.collapsed ~ .main-content {
+                        margin-left: 0;
+                    }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .sidebar-toggle {
+                display: block !important;
+            }
+
+            .sidebar-header .toggle-btn {
+                display: none;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .top-navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar-left, .navbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .page-title {
+                font-size: 1.3rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.25rem;
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Sample Dashboard Content */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), #5e72e4);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary-custom {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+            .btn-primary-custom:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+        .recent-activity {
+            list-style: none;
+            padding: 0;
+        }
+
+        .activity-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+            .activity-item:last-child {
+                border-bottom: none;
+            }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .activity-desc {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .activity-time {
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-style: italic;
+            min-width: 100px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-user-md"></i>
+                <h4>Doctor Dashboard</h4>
+            </div>
+            <button class="toggle-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+            <div class="sidebar-section">
+                <h6>Patient Records</h6>
+                <a href="@Url.Action("Index", "Patient_Inf")" class="sidebar-link">
+                    <i class="fas fa-user"></i>
+                    <span>Demographics</span>
+                    <div class="tooltip">Demographics</div>
+                </a>
+                <a href="@Url.Action("Index", "ProblemList")" class="sidebar-link">
+                    <i class="fas fa-list"></i>
+                    <span>Problem List</span>
+                    <div class="tooltip">Problem List</div>
+                </a>
+                <a href="@Url.Action("Index", "Medication_List")" class="sidebar-link">
+                    <i class="fas fa-pills"></i>
+                    <span>Medications</span>
+                    <div class="tooltip">Medications</div>
+                </a>
+                <a href="@Url.Action("Index", "Lab_Report")" class="sidebar-link">
+                    <i class="fas fa-flask"></i>
+                    <span>Lab Reports</span>
+                    <div class="tooltip">Lab Reports</div>
+                </a>
+                <a href="@Url.Action("Index", "Medical_History")" class="sidebar-link">
+                    <i class="fas fa-history"></i>
+                    <span>Medical History</span>
+                    <div class="tooltip">Medical History</div>
+                </a>
+                <a href="@Url.Action("Index", "Family_History")" class="sidebar-link">
+                    <i class="fas fa-users"></i>    <!-- swapped in a new Font‑Awesome icon -->
+                    <span>Family History</span>
+                </a>
+
+                <a href="@Url.Action("Index", "Vital_Sign")" class="sidebar-link">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Vital Signs</span>
+                    <div class="tooltip">Vital Signs</div>
+                </a>
+                <a href="@Url.Action("Index", "Notes")" class="sidebar-link">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Additional Notes</span>
+                    <div class="tooltip">Additional Notes</div>
+                </a>
+                <a href="@Url.Action("Index", "Instruction")" class="sidebar-link">
+                    <i class="fas fa-directions"></i>
+                    <span>Patient Instructions</span>
+                    <div class="tooltip">Patient Instructions</div>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <h6>Care Management</h6>
+                <a href="@Url.Action("Index", "Careplan")" class="sidebar-link">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Careplans</span>
+                    <div class="tooltip">Careplans</div>
+                </a>
+                <a href="@Url.Action("Index", "Guideline")" class="sidebar-link">
+                    <i class="fas fa-book"></i>
+                    <span>Guidelines</span>
+                    <div class="tooltip">Guidelines</div>
+                </a>
+                <a href="@Url.Action("Index", "Protocol")" class="sidebar-link">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Protocols</span>
+                    <div class="tooltip">Protocols</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>Patient Management System v2.0</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation Bar -->
+        <div class="top-navbar">
+            <div class="navbar-left">
+                <button class="sidebar-toggle me-3">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title">Patient Management System</h2>
+            </div>
+
+            <div class="navbar-right">
+                <div class="user-info">
+                    <div class="user-avatar">DR</div>
+                    <div class="user-details">
+                        @{
+                            var currentUser = Session["CurrentUser"] as PRMS.ViewModels.UserViewModel;
+                        }
+
+                        @if (currentUser != null)
+                        {
+                            <span class="user-name">@currentUser.Name</span>
+                        }
+                        else
+                        {
+                            <span class="user-name">Guest User</span>
+                            <span class="user-role">Visitor</span>
+                        }
+                    </div>
+                </div>
+
+                <a href="@Url.Action("Logout", "Login")" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Content Container -->
+        <div class="content-container">
+            @RenderBody()
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p class="copyright">&copy; 2025 Patient Management System. All rights reserved.</p>
+                <div>
+                    <a href="#" class="text-secondary me-3">Privacy Policy</a>
+                    <a href="#" class="text-secondary">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script Section -->
+    <!-- jQuery -->
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS (for modal) -->
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="~/Content/DataTables/css/jquery.dataTables.min.css" />
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+
+    <!-- Toastr (if using it) -->
+    <link href="~/Content/toastr.min.css" rel="stylesheet" />
+    <script src="~/Scripts/toastr.min.js"></script>
+
+    <!-- Bootbox (for confirmation) -->
+    <script src="~/Scripts/bootbox.min.js"></script>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/datatables")
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/bootstrap")
+
+
+    @RenderSection("scripts", required: false)
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+        const toggleBtn = document.querySelector('.toggle-btn');
+        const sidebarToggle = document.querySelector('.sidebar-toggle');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+        // Toggle sidebar collapse (desktop)
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+                sidebar.classList.toggle('collapsed');
+                // Save state in localStorage
+                const isCollapsed = sidebar.classList.contains('collapsed');
+                localStorage.setItem('sidebarCollapsed', isCollapsed);
+            });
+        }
+
+        // Toggle sidebar on mobile
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', function () {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            });
+        }
+
+        // Close sidebar when overlay is clicked
+        if (overlay) {
+            overlay.addEventListener('click', function () {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+        }
+
+        // Add active class to sidebar links
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                // Use this if it's not a real link
+                // e.preventDefault();
+
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // On mobile, close sidebar after clicking a link
+                if (window.innerWidth <= 992) {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Check for saved sidebar state on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+            if (isCollapsed) {
+                sidebar.classList.add('collapsed');
+            }
+
+            // Set initial active link (Example: based on URL)
+            // This is more robust than the original
+            const currentPath = window.location.pathname.toLowerCase();
+            let foundActive = false;
+
+            sidebarLinks.forEach(link => {
+                const href = link.getAttribute('href').toLowerCase();
+                // Check if the current path *ends* with the href or is the root
+                if (href !== "#" && currentPath.endsWith(href)) {
+                    link.classList.add('active');
+                    foundActive = true;
+                }
+            });
+
+            // Fallback to the first link if no match (like the 'Demographics' one)
+            if (!foundActive && sidebarLinks.length > 0) {
+                // The original code set the active link based on inclusion,
+                // which could be buggy. We'll default to the first one
+                // if no specific match.
+                // Or, if we want to keep the original logic for a static page:
+                // We've already set 'Demographics' as active in the HTML.
+            }
+        });
+    </script>
+</body>
+</html>

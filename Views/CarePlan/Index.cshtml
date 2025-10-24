@@ -1,0 +1,310 @@
+﻿
+<h2>CarePlans</h2>
+
+<button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addModal">
+    Create CarePlan
+</button>
+
+<table id="dataTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient ID</th>
+            <th>Guideline ID</th>
+            <th>CarePlan Name</th>
+            <th>Description</th>
+            <th>Date Created</th>
+            <th>Date Updated</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will be dynamically loaded here by DataTables -->
+    </tbody>
+</table>
+
+<!-- Add CarePlan Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addModalLabel">Add CarePlan Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addForm" method="post">
+                    <div class="mb-3">
+                        <label for="pid" class="form-label">Patient Name</label>
+                        <select class="form-select" id="pid" name="pid" required>
+
+                            <option></option>
+                            @foreach (var patient in Model.patient_InfDtos)
+                            {
+                                <option value="@patient.ID "> @patient.Name</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">You can't change the Patient ID</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="gid" class="form-label">Guideline Name</label>
+                        <select class="form-select" id="gid" name="gid" required>
+
+                            <option></option>
+                            @foreach (var guideline in Model.guidelineDtos)
+                            {
+                                <option value="@guideline.ID "> @guideline.Name</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">You can't change the GuideLine ID</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">CarePlan Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Enter CarePlan Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">CarePlan Description</label>
+                        <textarea class="form-control" id="description" name="description"
+                                  rows="3" required placeholder="Enter CarePlan Description"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit CarePlan Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit CarePlan Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" method="post">
+                    <input type="number" name="id" id="edit_id" hidden />
+                    <div class="mb-3">
+                        <input type="hidden" class="form-control" id="edit_pid" name="pid" required placeholder="Enter Patient ID">
+                    </div>
+                    <div class="mb-3">
+                        <input type="hidden" class="form-control" id="edit_gid" name="gid" required placeholder="Enter Guideline ID">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_name" class="form-label">CarePlan Name</label>
+                        <input type="text" class="form-control" id="edit_name" name="name" required placeholder="Enter CarePlan Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_description" class="form-label">CarePlan Description</label>
+                        <textarea class="form-control" id="edit_description" name="description"
+                                  rows="3" required placeholder="Enter CarePlan Description"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+    <style>
+        #dataTable {
+            border: 1px solid #ccc; /* Light gray outer border */
+            border-collapse: collapse;
+        }
+
+            #dataTable th,
+            #dataTable td {
+                border: 1px solid #ddd; /* Subtle inner borders */
+                padding: 8px;
+            }
+
+            #dataTable thead th {
+                background-color: #f8f9fa; /* Light background for headers */
+            }
+                .description-cell {
+            white-space: pre-line;
+            max-width: 300px;
+            overflow: auto;
+        }
+    </style>
+
+    <script>
+        var table = $("#dataTable").DataTable({
+            ajax: {
+                url: '/Api/GetCarePlan',
+                method: 'GET',
+                dataSrc: ''
+            },
+            columns: [
+                { data: 'ID' },
+                { data: 'PatientID' },
+                { data: 'GuidelineID' },
+                { data: 'Name' },
+                {
+                    data: 'Description',
+                    className: 'description-cell',
+                    render: function (data) {
+                        return data ? data.replace(/\n/g, '<br>') : '';
+                    }
+                },
+                {
+                    data: 'Create_Date',
+                    render: function (data) {
+                        return new Date(data).toLocaleDateString();
+                    }
+                },
+                {
+                    data: 'Update_Date',
+                    render: function (data) {
+                        return data ? new Date(data).toLocaleDateString() : 'N/A';
+                    }
+                },
+                {
+                    data: 'ID',
+                    render: function (data) {
+                        return `
+                    <button onclick="editCarePlan(${data})" class="btn btn-outline-info btn-sm m-1">Edit</button>
+                    <button onclick="deleteCarePlan(${data})" class="btn btn-outline-danger btn-sm m-1">Delete</button>
+                `;
+                    }
+                }
+            ]
+        });
+
+
+        const validationRules = {
+            rules: {
+                pid: "required",
+                gid: "required",
+                name: "required",
+                description: "required"
+            },
+            messages: {
+                pid: "Please select a Patient",
+                gid: "Please select a Guideline",
+                name: "Please enter a Name",
+                description: "Please enter a Description"
+            }
+        };
+
+        function editCarePlan(id) {
+            $.ajax({
+                url: "/Api/GetCarePlanById/" + id,
+                method: "GET",
+                success: function (data) {
+                    $("#edit_id").val(data.ID);
+                    $("#edit_pid").val(data.PatientID);
+                    $("#edit_gid").val(data.GuidelineID);
+                    $("#edit_name").val(data.Name);
+                    $("#edit_description").val(data.Description.replace(/<br>/g, '\n'));
+                    $('#editModal').modal('show');
+                },
+                error: function () {
+                    toastr.error("Please Try Again");
+                }
+            });
+        }
+
+        function deleteCarePlan(id) {
+            bootbox.confirm({
+                title: "⚠️ Confirm Delete",
+                message: '<p>Are you sure you want to permanently delete this Care Plan?</p>',
+                buttons: {
+                    confirm: {
+                        label: 'Yes, delete it!',
+                        className: 'btn-danger'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'btn-secondary'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            url: "/Api/DeleteCarePlan/" + id,
+                            method: "DELETE",
+                            success: function () {
+                                toastr.success("Care Plan deleted successfully");
+                                table.ajax.reload(null, false);
+                            },
+                            error: function () {
+                                toastr.error("Please Try Again");
+                            }
+                        });
+                    }
+                }
+            });
+        }
+
+        $("#addForm").validate({
+            ...validationRules,  // Spread the rules into the configuration
+            submitHandler: function () {
+                var vm = {
+                    carePlan: {
+                        PatientID: $("#pid").val(),
+                        GuidelineID: $("#gid").val(),
+                        Name: $("#name").val(),
+                        Description: $("#description").val(),
+                        Create_Date: "2000-01-01",
+                        Update_Date: "2000-01-01"
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/AddCarePlan",
+                    method: "POST",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Care Plan added successfully");
+                        $("#addForm")[0].reset();
+                        $('#addModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+
+        $("#editForm").validate({
+            ...validationRules,  // Spread the rules into the configuration
+            submitHandler: function () {
+                var vm = {
+                    carePlan: {
+                        ID: $("#edit_id").val(),
+                        PatientID: $("#edit_pid").val(),
+                        GuidelineID: $("#edit_gid").val(),
+                        Name: $("#edit_name").val(),
+                        Description: $("#edit_description").val(),
+                        Update_Date: "2000-01-01"
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/UpdateCarePlan",
+                    method: "PUT",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Care Plan updated successfully");
+                        $("#editForm")[0].reset();
+                        $('#editModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+    </script>
+}

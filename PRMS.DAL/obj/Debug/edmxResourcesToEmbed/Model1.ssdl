@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Model1.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="CarePlan">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="GuidelineID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="200" />
+    <Property Name="Description" Type="varchar(max)" />
+    <Property Name="Create_Date" Type="date" />
+    <Property Name="Update_Date" Type="date" />
+  </EntityType>
+  <EntityType Name="Family_History">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="Disease" Type="varchar" MaxLength="200" />
+    <Property Name="Relation" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Guideline">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProtocolID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="200" />
+    <Property Name="Description" Type="varchar(max)" />
+    <Property Name="Create_Date" Type="date" />
+    <Property Name="Update_Date" Type="date" />
+  </EntityType>
+  <EntityType Name="Instruction">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="Type" Type="varchar" MaxLength="200" />
+    <Property Name="Descrption" Type="varchar(max)" />
+    <Property Name="Create_Date" Type="date" />
+    <Property Name="Update_Date" Type="date" />
+  </EntityType>
+  <EntityType Name="Lab_Report">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="Test_Type" Type="varchar" MaxLength="50" />
+    <Property Name="Result_Value" Type="varchar" MaxLength="50" />
+    <Property Name="Date" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Medical_History">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="Medicine" Type="varchar" MaxLength="200" />
+    <Property Name="Chronic_Disease" Type="varchar" MaxLength="100" />
+    <Property Name="Allergy" Type="varchar" MaxLength="100" />
+    <Property Name="Surgery" Type="varchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="Medication_List">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="200" Nullable="false" />
+    <Property Name="Dosage" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Dc_name" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Notes">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="Type" Type="varchar" MaxLength="200" />
+    <Property Name="Descrption" Type="varchar(max)" />
+    <Property Name="Create_Date" Type="date" />
+  </EntityType>
+  <EntityType Name="Patient_Inf">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Age" Type="int" />
+    <Property Name="Sex" Type="varchar" MaxLength="50" />
+    <Property Name="Contact" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="ProblemList">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="Description" Type="varchar(max)" />
+    <Property Name="Status" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Protocol">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="200" />
+    <Property Name="Description" Type="varchar(max)" />
+    <Property Name="Create_Date" Type="date" />
+    <Property Name="Update_Date" Type="date" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="50" />
+    <Property Name="Password" Type="varchar" MaxLength="50" />
+    <Property Name="Role" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Vital_Sign">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PatientID" Type="int" Nullable="false" />
+    <Property Name="BP" Type="varchar" MaxLength="200" />
+    <Property Name="Heart_Rate" Type="varchar" MaxLength="100" />
+    <Property Name="Temp" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <Association Name="FK__CarePlan__Guidel__7BE56230">
+    <End Role="Guideline" Type="Self.Guideline" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CarePlan" Type="Self.CarePlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Guideline">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CarePlan">
+        <PropertyRef Name="GuidelineID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CarePlan__Patien__7AF13DF7">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CarePlan" Type="Self.CarePlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CarePlan">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Family_Hi__Patie__29221CFB">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Family_History" Type="Self.Family_History" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Family_History">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Guideline__Proto__56B3DD81">
+    <End Role="Protocol" Type="Self.Protocol" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Guideline" Type="Self.Guideline" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Protocol">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Guideline">
+        <PropertyRef Name="ProtocolID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Instructi__Patie__2EA5EC27">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Instruction" Type="Self.Instruction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Instruction">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Lab_Repor__Patie__6442E2C9">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Lab_Report" Type="Self.Lab_Report" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Lab_Report">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Medical_H__Patie__0880433F">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Medical_History" Type="Self.Medical_History" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Medical_History">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Medicatio__Patie__160F4887">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Medication_List" Type="Self.Medication_List" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Medication_List">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Notes__PatientID__44952D46">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Notes" Type="Self.Notes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Notes">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ProblemLi__Patie__09A971A2">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ProblemList" Type="Self.ProblemList" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ProblemList">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Vital_Sig__Patie__1B9317B3">
+    <End Role="Patient_Inf" Type="Self.Patient_Inf" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Vital_Sign" Type="Self.Vital_Sign" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Patient_Inf">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Vital_Sign">
+        <PropertyRef Name="PatientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Model1StoreContainer">
+    <EntitySet Name="CarePlan" EntityType="Self.CarePlan" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Family_History" EntityType="Self.Family_History" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Guideline" EntityType="Self.Guideline" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Instruction" EntityType="Self.Instruction" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Lab_Report" EntityType="Self.Lab_Report" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Medical_History" EntityType="Self.Medical_History" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Medication_List" EntityType="Self.Medication_List" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Notes" EntityType="Self.Notes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Patient_Inf" EntityType="Self.Patient_Inf" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProblemList" EntityType="Self.ProblemList" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Protocol" EntityType="Self.Protocol" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Vital_Sign" EntityType="Self.Vital_Sign" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__CarePlan__Guidel__7BE56230" Association="Self.FK__CarePlan__Guidel__7BE56230">
+      <End Role="Guideline" EntitySet="Guideline" />
+      <End Role="CarePlan" EntitySet="CarePlan" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CarePlan__Patien__7AF13DF7" Association="Self.FK__CarePlan__Patien__7AF13DF7">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="CarePlan" EntitySet="CarePlan" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Family_Hi__Patie__29221CFB" Association="Self.FK__Family_Hi__Patie__29221CFB">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="Family_History" EntitySet="Family_History" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Guideline__Proto__56B3DD81" Association="Self.FK__Guideline__Proto__56B3DD81">
+      <End Role="Protocol" EntitySet="Protocol" />
+      <End Role="Guideline" EntitySet="Guideline" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Instructi__Patie__2EA5EC27" Association="Self.FK__Instructi__Patie__2EA5EC27">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="Instruction" EntitySet="Instruction" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Lab_Repor__Patie__6442E2C9" Association="Self.FK__Lab_Repor__Patie__6442E2C9">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="Lab_Report" EntitySet="Lab_Report" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Medical_H__Patie__0880433F" Association="Self.FK__Medical_H__Patie__0880433F">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="Medical_History" EntitySet="Medical_History" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Medicatio__Patie__160F4887" Association="Self.FK__Medicatio__Patie__160F4887">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="Medication_List" EntitySet="Medication_List" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Notes__PatientID__44952D46" Association="Self.FK__Notes__PatientID__44952D46">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="Notes" EntitySet="Notes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ProblemLi__Patie__09A971A2" Association="Self.FK__ProblemLi__Patie__09A971A2">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="ProblemList" EntitySet="ProblemList" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Vital_Sig__Patie__1B9317B3" Association="Self.FK__Vital_Sig__Patie__1B9317B3">
+      <End Role="Patient_Inf" EntitySet="Patient_Inf" />
+      <End Role="Vital_Sign" EntitySet="Vital_Sign" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,370 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\PRMS Project\\PRMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\views\\login\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\login\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\views\\shared\\_layout2.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\shared\\_layout2.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|d:\\prms project\\prms\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\views\\shared\\adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\shared\\adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|d:\\prms project\\prms\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|d:\\prms project\\prms\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|d:\\prms project\\prms\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|d:\\prms project\\prms\\services\\jwtmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:services\\jwtmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|d:\\prms project\\prms\\services\\authentication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:services\\authentication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|d:\\prms project\\prms\\views\\patient_inf\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\patient_inf\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\views\\appointment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\appointment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\views\\signup\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\signup\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\controllers\\api\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:controllers\\api\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\viewmodels\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:viewmodels\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\controllers\\api\\guidelinecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:controllers\\api\\guidelinecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|D:\\PRMS Project\\PRMS\\controllers\\api\\careplancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E60DC7D9-3D47-41AA-B8CF-291DFCF9A5FC}|PRMS.csproj|solutionrelative:controllers\\api\\careplancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0CC0D572-F772-4FE3-9F91-0E93AF71163D}|PRMS.DAL\\PRMS.DAL.csproj|D:\\PRMS Project\\PRMS\\prms.dal\\careplan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0CC0D572-F772-4FE3-9F91-0E93AF71163D}|PRMS.DAL\\PRMS.DAL.csproj|solutionrelative:prms.dal\\careplan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Web.config",
+              "RelativeDocumentMoniker": "Web.config",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Web.config",
+              "RelativeToolTip": "Web.config",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAACIAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-08-27T12:53:01.128Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\Appointment\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Appointment\\Index.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\Appointment\\Index.cshtml",
+              "RelativeToolTip": "Views\\Appointment\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-26T06:34:30.412Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\User\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\Index.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\User\\Index.cshtml",
+              "RelativeToolTip": "Views\\User\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOIAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-03T09:33:31.504Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LoginController.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Controllers\\LoginController.cs",
+              "RelativeDocumentMoniker": "Controllers\\LoginController.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Controllers\\LoginController.cs",
+              "RelativeToolTip": "Controllers\\LoginController.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAlwDcAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-22T07:26:38.26Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T06:19:29.732Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\Login\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Login\\Login.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\Login\\Login.cshtml",
+              "RelativeToolTip": "Views\\Login\\Login.cshtml",
+              "ViewState": "AgIAABcBAAAAAAAAAAAAAB0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-22T05:18:14.105Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AdminLayout.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\Shared\\AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\AdminLayout.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\Shared\\AdminLayout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\AdminLayout.cshtml",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAAAJ8CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T05:46:00.435Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout2.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\Shared\\_Layout2.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout2.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\Shared\\_Layout2.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout2.cshtml",
+              "ViewState": "AgIAAD0DAAAAAAAAAAAIwEIDAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-22T05:03:31.304Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "App_Start\\RouteConfig.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAwwAcAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T04:59:11.176Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "JwtMiddleware.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Services\\JwtMiddleware.cs",
+              "RelativeDocumentMoniker": "Services\\JwtMiddleware.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Services\\JwtMiddleware.cs",
+              "RelativeToolTip": "Services\\JwtMiddleware.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAiwDIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T04:57:00.35Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Global.asax.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Global.asax.cs",
+              "RelativeDocumentMoniker": "Global.asax.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Global.asax.cs",
+              "RelativeToolTip": "Global.asax.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T04:58:31.138Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Authentication.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Services\\Authentication.cs",
+              "RelativeDocumentMoniker": "Services\\Authentication.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Services\\Authentication.cs",
+              "RelativeToolTip": "Services\\Authentication.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAiwF4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T06:11:26.171Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\Signup\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Signup\\Index.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\Signup\\Index.cshtml",
+              "RelativeToolTip": "Views\\Signup\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-27T18:19:09.774Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\Patient_Inf\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Patient_Inf\\Index.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\Patient_Inf\\Index.cshtml",
+              "RelativeToolTip": "Views\\Patient_Inf\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T06:30:14.281Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Controllers\\Api\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Api\\UserController.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Controllers\\Api\\UserController.cs",
+              "RelativeToolTip": "Controllers\\Api\\UserController.cs",
+              "ViewState": "AQIAACUAAAAAAAAAAAAAADAAAAAIAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-03T08:38:08.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UserViewModel.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\ViewModels\\UserViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\UserViewModel.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\ViewModels\\UserViewModel.cs",
+              "RelativeToolTip": "ViewModels\\UserViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-22T10:20:36.673Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "GuidelineController.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Controllers\\Api\\GuidelineController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Api\\GuidelineController.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Controllers\\Api\\GuidelineController.cs",
+              "RelativeToolTip": "Controllers\\Api\\GuidelineController.cs",
+              "ViewState": "AQIAABgAAAAAAAAAAAAYwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-29T04:38:20.849Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CarePlanController.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Controllers\\Api\\CarePlanController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Api\\CarePlanController.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Controllers\\Api\\CarePlanController.cs",
+              "RelativeToolTip": "Controllers\\Api\\CarePlanController.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAAAA4AAAAyAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-13T12:07:48.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CarePlan.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\PRMS.DAL\\CarePlan.cs",
+              "RelativeDocumentMoniker": "PRMS.DAL\\CarePlan.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\PRMS.DAL\\CarePlan.cs",
+              "RelativeToolTip": "PRMS.DAL\\CarePlan.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAAAA8AAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-13T09:57:21.261Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AppointmentController.cs",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Controllers\\AppointmentController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AppointmentController.cs",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Controllers\\AppointmentController.cs",
+              "RelativeToolTip": "Controllers\\AppointmentController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAjAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-26T06:27:29.76Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\PRMS Project\\PRMS\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\PRMS Project\\PRMS\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-23T04:33:39.557Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+﻿
+
+
+<h3>Medication List</h3>
+
+<button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addModal">
+    Add Record
+</button>
+
+<table id="dataTable" class="table cell-border" style="width:100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient ID</th>
+            <th>Medicine Name</th>
+            <th>Medicine Dosage</th>
+            <th>Prescribed By</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will be dynamically loaded here by DataTables -->
+    </tbody>
+</table>
+
+<!-- Add Patient Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addModalLabel">Add Medication Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addForm" method="post">
+                    <div class="mb-3">
+                        <label for="pid" class="form-label">PatientID</label>
+                        <select class="form-select" id="pid" name="pid" required>
+
+                            <option></option>
+                            @foreach (var patient in Model.patient_InfDtos)
+                            {
+                                <option value="@patient.ID "> @patient.Name</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">You can't Edit the Patient ID after submitting</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Enter Name of the Medicine">
+                        <small class="form-text text-muted">All the names of medicines that the patient is going to take</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dosage" class="form-label">Dosage</label>
+                        <input type="text" class="form-control" id="dosage" name="dosage" required placeholder="Enter Dosage">
+                        <small class="form-text text-muted">Dosage of prescribed medicines</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="DcName" class="form-label">Prescribed By</label>
+                        <input type="text" class="form-control" id="DcName" name="DcName" required placeholder="Prescribed By">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <!-- <button type="submit" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Patient Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit Medication Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" method="post">
+                    <input type="number" name="id" id="edit_id" hidden />
+                    <div class="mb-3">
+                        <input type="hidden" class="form-control" id="edit_pid" name="pid" required placeholder="Enter Patient ID">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="edit_name" name="name" required placeholder="Enter Medicine Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_dosage" class="form-label">Dosage</label>
+                        <input type="text" class="form-control" id="edit_dosage" name="dosage" required placeholder="Enter Dosage">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_DcName" class="form-label">Prescribed By</label>
+                        <input type="text" class="form-control" id="edit_DcName" name="DcName" required placeholder="Prescribed By">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+    <style>
+        #dataTable {
+            border: 1px solid #ccc; /* Light gray outer border */
+            border-collapse: collapse;
+        }
+
+            #dataTable th,
+            #dataTable td {
+                border: 1px solid #ddd; /* Subtle inner borders */
+                padding: 8px;
+            }
+
+            #dataTable thead th {
+                background-color: #f8f9fa; /* Light background for headers */
+            }
+    </style>
+
+    <script>
+        //new DataTable('#dataTable');
+        var table = $('#dataTable').DataTable({
+            responsive: true,
+            ajax: {
+                url: '/Api/MedicationList',
+                method: 'GET',
+                dataSrc: ''
+            },
+            columns: [
+                { data: 'ID' },
+                { data: 'PatientID' },
+                { data: 'Name' },
+                { data: 'Dosage' },
+                { data: 'Dc_name' },
+                {
+                    data: 'ID',
+                    render: function (data) {
+                        return '<div class="btn-group">' +
+                            '<button onclick="deleteItem(' + data + ')" class="btn btn-danger btn-sm m-1">Delete</button>' +
+                            '<button onclick="editItem(' + data + ')" class="btn btn-info btn-sm m-1">Edit</button>' +
+                            '</div>';
+                    }
+                }
+            ]
+        });
+
+        function editItem(id) {
+            $.ajax({
+                url: "/Api/MedicationById/" + id,
+                method: "GET",
+                success: function (data) {
+                    console.log(data);
+                    $("#edit_id").val(data.ID);
+                    $("#edit_pid").val(data.PatientID);
+                    $("#edit_name").val(data.Name);
+                    $("#edit_dosage").val(data.Dosage);
+                    $("#edit_DcName").val(data.Dc_name);
+                    $('#editModal').modal('show');
+                },
+                error: function () {
+                    toastr.error("Please Try Again");
+                }
+            });
+        }
+
+        function deleteItem(id) {
+            bootbox.confirm("Are you sure you want to delete?", function (result) {
+                if (result) {
+                    $.ajax({
+                        url: "/Api/DeleteMedication/" + id,
+                        method: "DELETE",
+                        success: function () {
+                            toastr.success("Deleted Successfully");
+                            table.ajax.reload(null, false);
+                        },
+                        error: function () {
+                            toastr.error("Please Try Again");
+                        }
+                    });
+                }
+            });
+        }
+
+        $("#addForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    medication_List: {
+                        PatientID: $("#pid").val(),
+                        Name: $("#name").val(),
+                        Dosage: $("#dosage").val(),
+                        Dc_name: $("#DcName").val(),
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/AddMedication",
+                    method: "POST",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Added Successfully");
+                        $("#addForm")[0].reset();
+                        $('#addModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+
+        $("#editForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    medication_List: {
+                        ID: $("#edit_id").val(),
+                        PatientID: $("#edit_pid").val(),
+                        Name: $("#edit_name").val(),
+                        Dosage: $("#edit_dosage").val(),
+                        Dc_name: $("#edit_DcName").val(),
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/EditMedication",
+                    method: "PUT",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Updated Successfully");
+                        $("#editForm")[0].reset();
+                        $('#editModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+    </script>
+}

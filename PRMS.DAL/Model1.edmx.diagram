@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="74f3946061cc4454a17a5baf2836ffa8" Name="Diagram1" ZoomLevel="78">
+        <EntityTypeShape EntityType="Model1.Patient_Inf" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model1.ProblemList" Width="1.5" PointX="3" PointY="1" />
+        <AssociationConnector Association="Model1.FK__ProblemLi__Patie__09A971A2" />
+        <EntityTypeShape EntityType="Model1.Medication_List" Width="1.5" PointX="3" PointY="3.875" />
+        <AssociationConnector Association="Model1.FK__Medicatio__Patie__160F4887" />
+        <EntityTypeShape EntityType="Model1.Family_History" Width="1.5" PointX="4.25" PointY="7" />
+        <AssociationConnector Association="Model1.FK__Family_Hi__Patie__29221CFB" />
+        <EntityTypeShape EntityType="Model1.User" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model1.Lab_Report" Width="1.5" PointX="3" PointY="10" />
+        <AssociationConnector Association="Model1.FK__Lab_Repor__Patie__6442E2C9" />
+        <EntityTypeShape EntityType="Model1.Medical_History" Width="1.5" PointX="3" PointY="13" />
+        <AssociationConnector Association="Model1.FK__Medical_H__Patie__0880433F" />
+        <EntityTypeShape EntityType="Model1.Vital_Sign" Width="1.5" PointX="3" PointY="16.25" />
+        <AssociationConnector Association="Model1.FK__Vital_Sig__Patie__1B9317B3" />
+        <EntityTypeShape EntityType="Model1.Instruction" Width="1.5" PointX="3" PointY="19.25" />
+        <AssociationConnector Association="Model1.FK__Instructi__Patie__2EA5EC27" />
+        <EntityTypeShape EntityType="Model1.Notes" Width="1.5" PointX="3" PointY="22.375" />
+        <AssociationConnector Association="Model1.FK__Notes__PatientID__44952D46" />
+        <EntityTypeShape EntityType="Model1.Protocol" Width="1.5" PointX="5.375" PointY="3.75" />
+        <EntityTypeShape EntityType="Model1.Guideline" Width="1.5" PointX="7.625" PointY="3.625" />
+        <AssociationConnector Association="Model1.FK__Guideline__Proto__56B3DD81" />
+        <EntityTypeShape EntityType="Model1.CarePlan" Width="1.5" PointX="9.875" PointY="2.125" />
+        <AssociationConnector Association="Model1.FK__CarePlan__Guidel__7BE56230" />
+        <AssociationConnector Association="Model1.FK__CarePlan__Patien__7AF13DF7" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

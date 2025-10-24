@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Patient Dashboard</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom CSS */
+        .sidebar {
+            height: 100%;
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #343a40;
+            padding-top: 20px;
+        }
+
+            .sidebar a {
+                padding: 15px 25px;
+                text-decoration: none;
+                font-size: 16px;
+                color: #ffffff;
+                display: block;
+                transition: 0.3s;
+            }
+
+                .sidebar a:hover {
+                    background-color: #4b545c;
+                }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .navbar {
+            background-color: #f8f9fa !important;
+            border-bottom: 1px solid #dee2e6;
+            margin-left: 250px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4 class="text-white px-3 mb-4">Patient Dashboard</h4>
+        <div class="nav flex-column">
+            <!-- Patient Records -->
+            <h6 class="px-3 text-light">Patient Records</h6>
+            <a href="@Url.Action("Index", "PatientDemographics")"><i class="fas fa-user me-2"></i>Demographics</a>
+            <a href="@Url.Action("Index", "Medication")"><i class="fas fa-pills me-2"></i>Medications</a>
+            <a href="@Url.Action("Index", "LabReports")"><i class="fas fa-flask me-2"></i>Lab Reports</a>
+
+            <!-- Care Management -->
+            <h6 class="px-3 text-light mt-4">Care Management</h6>
+            <a href="@Url.Action("Index", "Careplans")"><i class="fas fa-clipboard-list me-2"></i>Careplans</a>
+            <a href="@Url.Action("Index", "Guidelines")"><i class="fas fa-book me-2"></i>Guidelines</a>
+
+            <!-- System -->
+            <h6 class="px-3 text-light mt-4">System</h6>
+            <a href="@Url.Action("Index", "Users")"><i class="fas fa-users-cog me-2"></i>Users</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <span class="navbar-brand mb-0 h6">Welcome, @User.Identity.Name!</span>
+            </div>
+            <div>
+                <a href="@Url.Action("Logout", "Account")" class="btn btn-outline-danger btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <p>Main Content</p>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+</body>
+</html>

@@ -1,0 +1,237 @@
+﻿
+<h3>Patient Demographics</h3>
+
+<button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addModal">
+    Add Patient
+</button>
+
+<table id="dataTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Sex</th>
+            <th>Contact</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will be dynamically loaded here by DataTables -->
+    </tbody>
+</table>
+
+<!-- Add Patient Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addModalLabel">Add Patient</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addForm" method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required
+                               pattern="^[A-Za-z\s\-']+$"
+                               title="Only alphabets, spaces, hyphens and apostrophes are allowed"
+                               placeholder="Enter Name of Patient">
+                    </div>
+                    <div class="mb-3">
+                        <label for="age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" required placeholder="Enter Age of Patient">
+                    </div>
+                    <div class="mb-3">
+                        <label for="sex" class="form-label">Sex</label>
+                        <input type="text" class="form-control" id="sex" name="sex" required placeholder="Enter Gender of Patient">
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact" class="form-label">Contact</label>
+                        <input type="text" class="form-control" id="contact" name="contact" required pattern="\d{11}" minlength="11" maxlength="11" placeholder="Enter Contact Number of Patient">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <!-- <button type="submit" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Patient Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" method="post">
+                    <input type="number" name="id" id="edit_id" hidden />
+                    <div class="mb-3">
+                        <label for="edit_name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="edit_name" name="name" required placeholder="Enter Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="edit_age" name="age" required placeholder="Enter Age">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_sex" class="form-label">Sex</label>
+                        <input type="text" class="form-control" id="edit_sex" name="sex" required placeholder="Enter sex">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_contact" class="form-label">Contact</label>
+                        <input type="text" class="form-control" id="edit_contact" name="contact" required placeholder="Enter Contact Number">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+<style>
+    #dataTable {
+        border: 1px solid #ccc; /* Light gray outer border */
+        border-collapse: collapse;
+    }
+
+        #dataTable th,
+        #dataTable td {
+            border: 1px solid #ddd; /* Subtle inner borders */
+            padding: 8px;
+        }
+
+        #dataTable thead th {
+            background-color: #f8f9fa; /* Light background for headers */
+        }
+</style>
+    <script>
+
+            var table = $("#dataTable").DataTable({
+                ajax: {
+                    url: '/Api/PatientList',
+                    method: 'GET',
+                    dataSrc: ''
+                },
+                columns: [
+                    { data: 'ID' },
+                    { data: 'Name' },
+                    { data: 'Age' },
+                    { data: 'Sex' },
+                    { data: 'Contact' },
+                    {
+                        data: 'ID',
+                        render: function (data) {
+                            return '<button onclick="deleteItem(' + data + ')" class="btn btn-danger btn-sm m-1">Delete</button>' + //Added margin
+                                '<button onclick="editItem(' + data + ')" class="btn btn-info btn-sm m-1">Edit</button>'; //Added margin
+                        }
+                    }
+                ]
+            });
+
+        function editItem(id) {
+            $.ajax({
+                url: "/api/PatientById/" + id,
+                method: "GET",
+                success: function (data) {
+                    console.log(data);
+                    $("#edit_id").val(data.ID);
+                    $("#edit_name").val(data.Name);
+                    $("#edit_age").val(data.Age);
+                    $("#edit_sex").val(data.Sex);
+                    $("#edit_contact").val(data.Contact);
+                    $('#editModal').modal('show');
+                },
+                error: function () {
+                    toastr.error("Please Try Again");
+                }
+            });
+        }
+
+        function deleteItem(id) {
+            bootbox.confirm("Are you sure you want to delete?", function (result) {
+                if (result) {
+                    $.ajax({
+                        url: "/Api/DeletePatient/" + id,
+                        method: "DELETE",
+                        success: function () {
+                            toastr.success("Deleted Successfully");
+                            table.ajax.reload(null, false);
+                        },
+                        error: function () {
+                            toastr.error("Please Try Again");
+                        }
+                    });
+                }
+            });
+        }
+
+        $("#addForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    patient_Inf: {
+                        Name: $("#name").val(),
+                        Age: $("#age").val(),
+                        Sex: $("#sex").val(),
+                        Contact:$("#contact").val()
+                    }
+                };
+
+                $.ajax({
+                    url: "/api/AddPatient",
+                    method: "POST",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Added Successfully");
+                        $("#addForm")[0].reset();
+                        $('#addModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+
+        $("#editForm").validate({
+            submitHandler: function () {
+                var vm = {
+                    patient_Inf: {
+                        ID: $("#edit_id").val(),
+                        Name: $("#edit_name").val(),
+                        Age: $("#edit_age").val(),
+                        Sex: $("#edit_sex").val(),
+                        Contact: $("#edit_contact").val()
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/EditPatient",
+                    method: "PUT",
+                    data: vm,
+                    success: function () {
+                        toastr.success("Updated Successfully");
+                        $("#editForm")[0].reset();
+                        $('#editModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function () {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+    </script>
+}

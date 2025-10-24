@@ -1,0 +1,12 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+    if (User.IsInRole("User"))
+    {
+        Layout = "~/Views/Shared/_Layout2.cshtml";
+    }
+    if (User.IsInRole("Admin"))
+    {
+        Layout = "~/Views/Shared/AdminLayout.cshtml";
+    }
+
+}

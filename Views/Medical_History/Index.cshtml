@@ -1,0 +1,266 @@
+﻿
+<h3>Medical History</h3>
+
+<button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addModal">
+    Add Record
+</button>
+
+<table id="dataTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient ID</th>
+            <th>Medication</th>
+            <th>Chronic Disease</th>
+            <th>Allergy</th>
+            <th>Surgery / Procedure</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will be dynamically loaded here by DataTables -->
+    </tbody>
+</table>
+
+<!-- Add History Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addModalLabel">Add Medication History Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addForm" method="post">
+                    <div class="mb-3">
+                        <label for="pid" class="form-label">PatientID</label>
+                        <select class="form-select" id="pid" name="pid" required>
+
+                            <option></option>
+                            @foreach (var patient in Model.patient_InfDtos)
+                            {
+                                <option value="@patient.ID "> @patient.Name</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">You can't Edit the Patient ID after submitting</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="medicine" class="form-label">Medicine</label>
+                        <textarea class="form-control" id="medicine" name="medicine" required
+                                  placeholder="Enter name of medicine" rows="3"></textarea>
+                        <small class="form-text text-muted">Medicines that the Patient has taken previously</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="chronic_Disease" class="form-label">Chronic Disease</label>
+                        <textarea class="form-control" id="chronic_Disease" name="chronic_Disease" required
+                                  placeholder="Enter Chronic Disease" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="allergy" class="form-label">Allergy</label>
+                        <textarea class="form-control" id="allergy" name="allergy" required
+                                  placeholder="Enter Allergy of the Patient" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="surgery" class="form-label">Surgery / Procedure</label>
+                        <input type="text" class="form-control" id="surgery" name="surgery" required placeholder="Enter Surgery or procedure">
+                        <small class="form-text text-muted">Surgeries or Procedures that the Patient has undergone</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <!-- <button type="submit" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Patient Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Edit Medication Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" method="post">
+                    <input type="number" name="id" id="edit_id" hidden />
+                    <div class="mb-3">
+                        <input type="hidden" class="form-control" id="edit_pid" name="pid" required placeholder="Enter Patient ID">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_medicine" class="form-label">Medicine</label>
+                        <textarea class="form-control" id="edit_medicine" name="medicine" required
+                                  placeholder="Enter name of medicine" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_chronic_Disease" class="form-label">Chronic Disease</label>
+                        <textarea class="form-control" id="edit_chronic_Disease" name="chronic_Disease" required
+                                  placeholder="Enter Chronic Disease" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_allergy" class="form-label">Allergy</label>
+                        <textarea class="form-control" id="edit_allergy" name="allergy" required
+                                  placeholder="Enter Allergy of the Patient" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_surgery" class="form-label">Surgery / Procedure</label>
+                        <input type="text" class="form-control" id="edit_surgery" name="surgery" required placeholder="Enter Surgery or procedure">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+<style>
+    #dataTable td {
+        white-space: pre-line;
+    }
+    #dataTable {
+        border: 1px solid #ccc; /* Light gray outer border */
+        border-collapse: collapse;
+    }
+
+        #dataTable th,
+        #dataTable td {
+            border: 1px solid #ddd; /* Subtle inner borders */
+            padding: 8px;
+        }
+
+        #dataTable thead th {
+            background-color: #f8f9fa; /* Light background for headers */
+        }
+</style>
+    <script>
+        var table = $("#dataTable").DataTable({
+            ajax: {
+                url: '/Api/Medical_History',
+                method: 'GET',
+                dataSrc: ''
+            },
+            columns: [
+                { data: 'ID' },
+                { data: 'PatientID' },
+                { data: 'Medicine' },
+                { data: 'Chronic_Disease' },
+                { data: 'Allergy' },
+                { data: 'Surgery' },
+                {
+                    data: 'ID',
+                    render: function(data) {
+                        return '<button onclick="deleteItem(' + data + ')" class="btn btn-danger btn-sm m-1">Delete</button>' +
+                               '<button onclick="editItem(' + data + ')" class="btn btn-info btn-sm m-1">Edit</button>';
+                    }
+                }
+            ]
+        });
+
+        function editItem(id) {
+            $.ajax({
+                url: "/Api/Medical_HistoryById/" + id,
+                method: "GET",
+                success: function(data) {
+                    $("#edit_id").val(data.ID);
+                    $("#edit_pid").val(data.PatientID);
+                    $("#edit_medicine").val(data.Medicine);
+                    $("#edit_chronic_Disease").val(data.Chronic_Disease);
+                    $("#edit_allergy").val(data.Allergy);
+                    $("#edit_surgery").val(data.Surgery);
+                    $('#editModal').modal('show');
+                },
+                error: function() {
+                    toastr.error("Please Try Again");
+                }
+            });
+        }
+
+        function deleteItem(id) {
+            bootbox.confirm("Are you sure you want to delete?", function(result) {
+                if(result) {
+                    $.ajax({
+                        url: "/Api/DeleteMedical_History/" + id,
+                        method: "DELETE",
+                        success: function() {
+                            toastr.success("Deleted Successfully");
+                            table.ajax.reload(null, false);
+                        },
+                        error: function() {
+                            toastr.error("Please Try Again");
+                        }
+                    });
+                }
+            });
+        }
+
+        $("#addForm").validate({
+            submitHandler: function() {
+                var vm = {
+                    medical_History: {
+                        PatientID: $("#pid").val(),
+                        Medicine: $("#medicine").val(),
+                        Chronic_Disease: $("#chronic_Disease").val(),
+                        Allergy: $("#allergy").val(),
+                        Surgery: $("#surgery").val()
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/AddMedical_History",
+                    method: "POST",
+                    data: vm,
+                    success: function() {
+                        toastr.success("Added Successfully");
+                        $("#addForm")[0].reset();
+                        $('#addModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function() {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+
+        $("#editForm").validate({
+            submitHandler: function() {
+                var vm = {
+                    medical_History: {
+                        ID: $("#edit_id").val(),
+                        PatientID: $("#edit_pid").val(),
+                        Medicine: $("#edit_medicine").val(),
+                        Chronic_Disease: $("#edit_chronic_Disease").val(),
+                        Allergy: $("#edit_allergy").val(),
+                        Surgery: $("#edit_surgery").val()
+                    }
+                };
+
+                $.ajax({
+                    url: "/Api/EditMedical_History",
+                    method: "PUT",
+                    data: vm,
+                    success: function() {
+                        toastr.success("Updated Successfully");
+                        $("#editForm")[0].reset();
+                        $('#editModal').modal('hide');
+                        table.ajax.reload(null, false);
+                    },
+                    error: function() {
+                        toastr.error("Please Try Again");
+                    }
+                });
+            }
+        });
+    </script>
+}
+
+
